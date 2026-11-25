@@ -1,7 +1,6 @@
 # =========================================================================
 # Set download locations depending on git origin
 # =========================================================================
-SET(LIBS_DLPATH "https://gitlab.iag.uni-stuttgart.de/")
 # Origin pointing to IAG
 IF("${GIT_ORIGIN}" MATCHES ".iag.uni-stuttgart.de" AND "${GIT_ORIGIN}" MATCHES "^git@")
   # SSH is expensive, run it only once
@@ -12,9 +11,10 @@ IF("${GIT_ORIGIN}" MATCHES ".iag.uni-stuttgart.de" AND "${GIT_ORIGIN}" MATCHES "
                     OUTPUT_QUIET ERROR_QUIET)
     SET(SSH_IAG_CACHED "{SSH_IAG}" CACHE INTERNAL "Exit code of SSH check")
     IF(SSH_IAG EQUAL 0)
-      SET(LIBS_DLPATH "git@gitlab.iag.uni-stuttgart.de:")
+      SET(LIBS_DLPATH "git@gitlab.iag.uni-stuttgart.de:" CACHE INTERNAL "Git download path")
     ELSE()
       MESSAGE(STATUS "Cannot reach gitlab.iag.uni-stuttgart.de via SSH. Falling back to HTTPS.")
+      SET(LIBS_DLPATH "https://gitlab.iag.uni-stuttgart.de/" CACHE INTERNAL "Git download path")
     ENDIF()
   ENDIF()
 ENDIF()
